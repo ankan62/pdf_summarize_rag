@@ -9,7 +9,6 @@ sentences = [
 ]
 
 embeddings = model.encode(sentences)
-
 print("Embedding shape:", embeddings.shape)
 
 print("\nFirst sentence embedding:")
