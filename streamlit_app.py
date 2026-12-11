@@ -10,14 +10,10 @@ st.set_page_config(
 
 st.title("📚 Chat with your PDF")
 
-API_URL = "http://127.0.0.1:5000"
-
-
-
-# API_URL = os.getenv(
-#     "BACKEND_URL",
-#     "http://127.0.0.1:5000"
-# ).rstrip("/")
+API_URL = os.getenv(
+    "BACKEND_URL",
+    "http://127.0.0.1:5000"
+).rstrip("/")
 
 if "uploaded" not in st.session_state:
     st.session_state.uploaded = False
