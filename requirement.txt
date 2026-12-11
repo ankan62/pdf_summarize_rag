@@ -9,3 +9,5 @@ python-dotenv
 flask 
 streamlit
 requests
+gunicorn
+numpy
