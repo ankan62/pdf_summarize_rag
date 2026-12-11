@@ -1,15 +1,10 @@
 
-import fitz
+import pymupdf
 import faiss
 import numpy as np
 
-from sentence_transformers import SentenceTransformer
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
-# Load embedding model
-print("Loading embedding model...")
-model = SentenceTransformer("all-MiniLM-L6-v2")
-print("Embedding model loaded!")
+from embedding import embed_documents, embed_query
 
 index = None
 chunks = []
@@ -19,7 +14,7 @@ def process_pdf(pdf_bytes):
     global index, chunks
 
     # 1. Open PDF
-    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
 
     text = ""
 
@@ -40,11 +35,8 @@ def process_pdf(pdf_bytes):
 
     new_chunks = splitter.split_text(text)
 
-    # 4. Generate embeddings
-    embeddings = model.encode(
-        new_chunks,
-        convert_to_numpy=True
-    )
+    # 4. Generate Gemini embeddings
+    embeddings = embed_documents(new_chunks)
 
     embeddings = np.array(
         embeddings,
@@ -70,16 +62,8 @@ def retrieve(query, k=3):
     if index is None:
         raise ValueError("Please upload a PDF first.")
 
-    # 1. Generate query embedding
-    query_embedding = model.encode(
-        [query],
-        convert_to_numpy=True
-    )
-
-    query_embedding = np.array(
-        query_embedding,
-        dtype="float32"
-    )
+    # 1. Generate Gemini query embedding
+    query_embedding = embed_query(query)
 
     # 2. Search FAISS index
     k = min(k, index.ntotal)
