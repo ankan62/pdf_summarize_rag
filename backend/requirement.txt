@@ -12,3 +12,6 @@ gunicorn
 numpy
 pytesseract
 pillow
+flask-cors
+flask-sqlalchemy 
+psycopg2-binary 
